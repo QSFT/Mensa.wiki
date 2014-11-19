@@ -2,7 +2,7 @@ The following people have contributed to **Mensa**:
 
 * Tim Faust
 * Ron Sauers
-* F. Andy Seidl
+* F\. Andy Seidl
 * Chip McVey
 
 Currently, we are restricting push access to **Mensa**, but are happy to accept pull requests.

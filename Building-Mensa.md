@@ -1,4 +1,4 @@
-The `mensa` directory contains a Maven project file (`pom.xml`) that will download dependent jar files, build the **Mensa** jar file and testing utilities, generate javadocs, and run unit tests.
+The `mensa` directory contains a Maven project file (`pom.xml`) that will download dependent jar files, build the **Mensa** jar file and testing utilities, generate javadocs, and run regression tests.
 
 Once Java and Maven have been installed, issue the following commands to build the **Mensa** jar file, run regression tests, and generate the API documentation.
 

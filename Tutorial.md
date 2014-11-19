@@ -20,13 +20,13 @@ The `AhoCorasickMachine(IFactory, ISymbolClassifier)` constructor accepts two pa
 
 ## Initialization
 
-Once a machine is constructed, it exists, but has no knowledge of what keywords to find. During the initialization phase, the build(IKeywords) method can be used to build the internal data structures used by the machine to match a given collection of keywords.
+Once a machine is constructed, it exists, but has no knowledge of what keywords to find. During the initialization phase, the `build(IKeywords)` method initializes the internal data structures used by the machine to match a given collection of keywords.
 
 An application may also set various machine options, such as `setNotifyLongestMatch(boolean)` or `setNotifyRawSymbols(boolean)` during the initialization phase. (Although it is possible to change options during the matching phase, in most applications, doing so is not necessary.)
 
 ## Matching
 
-Once a machine has been initialed, it may be used to find keywords within a text source. There are two ways to perform a matching operation: using an iterator or using a callback.
+Once a machine has been initialized, it may be used to find keywords within a text source. There are two ways to perform a matching operation: using an iterator or using a callback.
 
 Regardless of which mechanism is used, matching is performed against an `ITextSource` that defines the input against which the machine will execute. The application is responsible for opening the text source prior to matching and closing the text source after matching.
 

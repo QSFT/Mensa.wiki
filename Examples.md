@@ -19,7 +19,7 @@ The input text to be matched is defined as a static string:
 	"There is no sense in trying.";
 
 
-Our goal is to create a matching machine that finds two keywords, "is" and "the", within the source text and write match details to standard out.
+Our goal is to create a matching machine that finds two keywords, "is" and "the", within the source text and writes match details to standard out.
 
 The first step is to create a machine instance.  This is accomplished using the no-argument constructor:
 
@@ -34,6 +34,8 @@ an `IKeywords` instance that contains the desired keywords.
 	{
 	    keywords.add(new CharacterKeyword(keyword));
 	}
+
+*NOTE:* By default, character machines and keywords are each case-insensitive and punctuation-insensitive. These  defaults can be change by setting options on the machine and/or individual keywords.
 
 Once we have the desired keywords, we simply initialize the machine by calling the its `build` method:
 
@@ -60,7 +62,7 @@ An application is responsible for opening the text source before matching and cl
 
 There are two way to perform matching, [[using an iterator|Tutorial#Using-an-iterator]] or [[using a callback|Tutorial#Using-a-callback]]. This example illustrates both techniques.
 
-First, the example method `matchUsingAnIterator` performs matching using the familiar Java iterator pattern:
+First, the example method `matchUsingAnIterator()` performs matching using the familiar Java iterator pattern:
 
 	final Iterator<IMatch<Character>> iterator =
 				machine_.matchIterator(textSource_);
@@ -69,7 +71,7 @@ First, the example method `matchUsingAnIterator` performs matching using the fam
 		printMatch(iterator.next());
 	}
 
-Next,the example method `matchUsignACallback` perform matching by registering an `IMatchListener` instance with the machine to receive match notifications. The match listener is notified when matching begins, as each match is found, and when matching has finished. Our simple match listener looks like this:
+Next,the example method `matchUsignACallback()` perform matching by registering an `IMatchListener` instance with the machine to receive match notifications. The match listener is notified when matching begins, as each match is found, and when matching has finished. Our simple match listener looks like this:
 
 	final IMatchListener<Character> listener = new IMatchListener<Character>()
 	{
@@ -121,7 +123,7 @@ Again, the first step is to create a machine instance:
 	final IFactory<String> factory = new Factory<String>();
 	final AhoCorasickMachine<String> machine = new AhoCorasickMachine<>(factory);
  
-This time, must supply our own `IFactory` instance as an argument to the machine constructor. Note also the use of `String` as the symbol type.
+This time, we must supply our own `IFactory` instance as an argument to the machine constructor. Note also the use of `String` as the symbol type.
 
 Again, the second step is to initialize the machine instance with the keywords we want to match.  In this case, we'll be looking for two keywords:
 
@@ -136,11 +138,11 @@ The relevant looks like this:
 
 	machine.build(keywords);
 
-Next, all we need the `ITextSource` instance that describes the text source to be matched. In this case, however, we need a custom implementation that exposes the input text (contained in the `TEXT` string) as a sequence of words:
+Now, we need the `ITextSource` instance that describes the text source to be matched. In this case, however, we need a custom implementation that exposes the input text (contained in the `TEXT` string) as a sequence of words:
 
 	final ITextSource<String> textSource = new MyTextSource();
 
-While we are free to implement a custom text source from scratch, it is generally easier to extend the `AbstractTextSource` class. This class simplifies creation of a custom text source by providing standard implementation for most text source functionality. In this example, we use this approach to implement our custom text source:
+While we are free to implement a custom text source from scratch, it is generally easier to extend the `AbstractTextSource` class. This class simplifies creation of a custom text source by providing standard implementations for most text source functionality. We use this approach to implement our custom text source:
 
 	private static class MyTextSource extends AbstractTextSource<String>
 	{

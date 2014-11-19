@@ -12,4 +12,4 @@ So, in early 2014, one of us (Seidl) set out to create a new "Java Aho-Corasick 
 
 When we decided to release this project as open source, we thought it should have a short, easily remembered, and easily spelled name--"Java Aho-Corasick Library" was a mouthful! Our colleagues at Dell had recently released [Doradus](https://github.com/dell-oss/Doradus) as open source. We decided to piggypack on their [naming approach](https://github.com/dell-oss/Doradus/wiki/The-Doradus-Story#why-doradus) and chose an astronomical name.
 
-[_Mensa_](http://en.wikipedia.org/wiki/Mensa_(constellation)) is a small constellation in the southern sky. Its name is Latin for _table_. This project is a modest sized class library, primarily designed to search for sets--or tables--of keywords.
+[_Mensa_](http://en.wikipedia.org/wiki/Mensa_(constellation) is a small constellation in the southern sky. Its name is Latin for _table_. This project is a modest sized class library, primarily designed to search for sets--or tables--of keywords.
