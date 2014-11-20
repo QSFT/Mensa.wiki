@@ -35,7 +35,7 @@ an `IKeywords` instance that contains the desired keywords.
 	    keywords.add(new CharacterKeyword(keyword));
 	}
 
-*NOTE:* By default, character machines and keywords are each case-insensitive and punctuation-insensitive. These  defaults can be change by setting options on the machine and/or individual keywords.
+*NOTE:* By default, character machines and keywords are each case-insensitive and punctuation-insensitive. These  defaults can be changed by setting options on the machine and/or individual keywords.
 
 Once we have the desired keywords, we simply initialize the machine by calling the its `build` method:
 
