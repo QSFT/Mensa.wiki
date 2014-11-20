@@ -60,7 +60,7 @@ An application is responsible for opening the text source before matching and cl
 	    textSource_.close();
 	}
 
-There are two way to perform matching, [[using an iterator|Tutorial#Using-an-iterator]] or [[using a callback|Tutorial#Using-a-callback]]. This example illustrates both techniques.
+There are two ways to perform matching: [[using an iterator|Tutorial#Using-an-iterator]] or [[using a callback|Tutorial#Using-a-callback]]. This example illustrates both techniques.
 
 First, the example method `matchUsingAnIterator()` performs matching using the familiar Java iterator pattern:
 
@@ -71,7 +71,7 @@ First, the example method `matchUsingAnIterator()` performs matching using the f
 		printMatch(iterator.next());
 	}
 
-Next,the example method `matchUsignACallback()` perform matching by registering an `IMatchListener` instance with the machine to receive match notifications. The match listener is notified when matching begins, as each match is found, and when matching has finished. Our simple match listener looks like this:
+Next, the example method `matchUsignACallback()` performs using an `IMatchListener` instance to receive match notifications. The match listener is notified when matching begins, as each match is found, and when matching has finished. Our simple match listener looks like this:
 
 	final IMatchListener<Character> listener = new IMatchListener<Character>()
 	{
